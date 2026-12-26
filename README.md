@@ -18,7 +18,7 @@ As tarefas ficam no diretório local `tasks` e não são apagadas automaticament
 
 ## Deploy no Render
 
-O serviço web precisa usar **Root Directory** `ocr_app/backend`, **Build Command** `pip install -r requirements.txt` e **Start Command** `uvicorn server:app --host 0.0.0.0 --port $PORT`, com Python 3.11 (arquivo `.python-version`). O ambiente Python nativo do Render não traz o Tesseract: a API sobe, mas cada tarefa de OCR termina como `failed` até o serviço rodar numa imagem com Tesseract instalado. Lembre que a API não tem autenticação.
+Há duas formas. **Docker (recomendada, OCR funciona):** serviço web com runtime Docker, Root Directory `ocr_app/backend` e Dockerfile `./Dockerfile`; a imagem já instala o Tesseract com português, inglês e espanhol. **Python nativo:** Root Directory `ocr_app/backend`, Build Command `pip install -r requirements.txt` e Start Command `uvicorn server:app --host 0.0.0.0 --port $PORT`, com Python 3.11 (arquivo `.python-version`); a API sobe, mas o Render não tem Tesseract nesse ambiente e cada tarefa de OCR termina como `failed`. Lembre que a API não tem autenticação.
 
 ## Testes da API
 

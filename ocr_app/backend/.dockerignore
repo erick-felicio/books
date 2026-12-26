@@ -1,0 +1,5 @@
+__pycache__/
+tasks/
+tests/
+.venv/
+*.ps1
