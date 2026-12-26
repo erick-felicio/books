@@ -1,12 +1,2 @@
-fastapi
-uvicorn[standard]
-python-multipart
-aiofiles
-pillow
-pytesseract
-python-dotenv
-reportlab
-ebooklib
-python-docx
-PyMuPDF
-requests
+# Dependências reais da API ficam em ocr_app/backend/requirements.txt
+-r ocr_app/backend/requirements.txt
