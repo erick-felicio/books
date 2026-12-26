@@ -1,20 +1,17 @@
 services:
   - type: web
     name: ocr-backend
-    env: python
+    runtime: docker
     plan: free
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "uvicorn server:app --host 0.0.0.0 --port 10000"
-    envVars:
-      - key: PORT
-        value: 10000
+    rootDir: ocr_app/backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     autoDeploy: true
-    rootDir: backend
 
   - type: web
     name: ocr-frontend
-    env: static
+    runtime: static
     plan: free
+    rootDir: ocr_app/frontend
     buildCommand: "npm install && npm run build"
-    staticPublishPath: "build"
-    rootDir: frontend
+    staticPublishPath: build
